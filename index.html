@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Offshore Wind Submarine Cable J-Tube / I-Tube, Bellmouth &amp; Steel Wire Armour CP Calculator (DNV-RP-B401 / DNV-ST-0359) | CathPro</title>
+  <meta name="description" content="Specialized DNV-RP-B401 &amp; DNV-ST-0359 cathodic protection MTO calculator for offshore wind 66 kV array cables, 220–525 kV HVAC/HVDC export cables, external/internal J-tubes &amp; I-tubes, stagnant anaerobic SRB bore allowance, bellmouth entry cones, and bonded galvanized steel wire armour parasitic current drain.">
+  <link rel="canonical" href="https://dongdongddd2.github.io/subsea-cable-jtube-armour-cp-calculator/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Offshore Wind Submarine Cable J-Tube, I-Tube & Wire Armour CP Calculator (DNV-RP-B401 / DNV-ST-0359)",
+    "inLanguage": "en",
+    "applicationCategory": "EngineeringApplication",
+    "operatingSystem": "Web",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #f3f6fa;
+      --surface: #ffffff;
+      --navy: #0a1b30;
+      --navy-2: #153359;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #cbd5e1;
+      --accent: #0284c7;
+      --accent-soft: #e0f2fe;
+      --green: #15803d;
+      --green-soft: #dcfce7;
+      --target-size: 28px;
+      --radius: 10px;
+    }
+    @media (pointer: coarse) { :root { --target-size: 44px; } }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.56; overflow-wrap: break-word; }
+    :where(a, code) { overflow-wrap: anywhere; }
+    h1, h2, h3 { text-wrap: balance; margin-top: 0; }
+    p, li { text-wrap: pretty; }
+    :where(button, select, input, .btn) { min-block-size: var(--target-size); font-size: 1rem; }
+    .hero { background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%); color: #f8fafc; padding: 1.5rem 1rem 1.7rem; border-bottom: 3px solid #38bdf8; }
+    .wrap { max-inline-size: 1280px; margin-inline: auto; }
+    .topbar { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; justify-content: space-between; margin-block-end: 1rem; }
+    .badge-row, .nav-links { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; }
+    .chip { font-size: 0.78rem; font-weight: 600; padding: 0.25rem 0.6rem; border-radius: 999px; background: rgba(56, 189, 248, 0.16); border: 1px solid rgba(125, 211, 252, 0.35); color: #bae6fd; }
+    .nav-links a { color: #e2e8f0; text-decoration: none; font-size: 0.85rem; padding: 0.35rem 0.7rem; border-radius: 6px; border: 1px solid rgba(255,255,255,0.22); display: inline-flex; align-items: center; }
+    .nav-links a.wa-top { background: #16a34a; border-color: #22c55e; color: #fff; font-weight: 700; }
+    .hero h1 { font-size: clamp(1.36rem, 2.45vw, 2.02rem); line-height: 1.25; margin-block-end: 0.55rem; }
+    .hero p { color: #cbd5e1; max-inline-size: 980px; margin-block: 0 0.85rem; font-size: 0.95rem; }
+    .scope-banner { background: rgba(15, 23, 42, 0.68); border: 1px solid rgba(125, 211, 252, 0.35); border-inline-start: 4px solid #38bdf8; padding: 0.75rem 0.95rem; border-radius: 8px; font-size: 0.83rem; color: #e2e8f0; }
+    .scope-banner a { color: #7dd3fc; font-weight: 600; }
+    main { padding: 1.25rem 1rem 2.5rem; }
+    .preset-box { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem; margin-block-end: 1.2rem; }
+    .preset-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0.6rem; }
+    .preset-btn { text-align: left; background: #f8fafc; border: 1.5px solid var(--line); border-radius: 8px; padding: 0.65rem 0.8rem; cursor: pointer; }
+    .preset-btn strong { display: block; font-size: 0.88rem; color: var(--ink); margin-block-end: 0.2rem; }
+    .preset-btn span { display: block; font-size: 0.77rem; color: var(--muted); }
+    .preset-btn[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+    .grid-main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; align-items: start; }
+    @media (min-width: 980px) { .grid-main { grid-template-columns: minmax(340px, 435px) minmax(0, 1fr); } }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.1rem; }
+    .card h2 { font-size: 1.08rem; margin-block-end: 0.85rem; padding-block-end: 0.5rem; border-block-end: 1px solid #e2e8f0; }
+    fieldset { border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.8rem; margin: 0 0 0.9rem; min-inline-size: 0; }
+    legend { font-size: 0.82rem; font-weight: 700; color: var(--navy-2); padding-inline: 0.35rem; }
+    .field-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 0.7rem; }
+    .field { display: flex; flex-direction: column; gap: 0.25rem; min-inline-size: 0; }
+    .field label { font-size: 0.82rem; font-weight: 600; color: #1e293b; }
+    .field input, .field select { inline-size: 100%; padding: 0.48rem 0.6rem; border: 1px solid #94a3b8; border-radius: 6px; background: #fff; color: var(--ink); }
+    .field small { font-size: 0.74rem; color: var(--muted); }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.75rem; margin-block-end: 1rem; }
+    .kpi { border: 1px solid var(--line); border-radius: 8px; padding: 0.8rem; background: #f8fafc; }
+    .kpi.gov { background: var(--green-soft); border-color: #86efac; border-inline-start: 4px solid var(--green); }
+    .kpi-lbl { font-size: 0.73rem; font-weight: 700; text-transform: uppercase; color: var(--muted); }
+    .kpi-val { font-size: 1.38rem; font-weight: 800; font-variant-numeric: tabular-nums; margin-block: 0.2rem; }
+    .kpi-sub { font-size: 0.78rem; color: #334155; }
+    .audit-note { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.8rem 0.95rem; font-size: 0.84rem; margin-block-end: 1rem; }
+    .cta-panel { background: #f0fdf4; border: 1.5px solid #22c55e; border-radius: var(--radius); padding: 1rem; margin-block-end: 1.1rem; }
+    .cta-panel h3 { font-size: 1.02rem; color: #14532d; margin-block-end: 0.35rem; }
+    .cta-panel p { font-size: 0.86rem; color: #166534; margin-block: 0 0.75rem; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 0.6rem 1rem; border-radius: 7px; font-weight: 700; font-size: 0.88rem; text-decoration: none; cursor: pointer; border: 1px solid transparent; }
+    .btn-wa { background: #15803d; color: #fff; flex: 1 1 250px; }
+    .btn-dark { background: var(--navy); color: #fff; flex: 1 1 190px; }
+    .btn-outline { background: #fff; color: var(--ink); border-color: #94a3b8; flex: 1 1 150px; }
+    .table-wrapper { overflow: auto; max-inline-size: 100%; container-type: inline-size; border: 1px solid var(--line); border-radius: 8px; }
+    table {
+      inline-size: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.84rem;
+      --label-2: "Subsystem & Electrochemical Basis";
+      --label-3: "Effective Area (m²)";
+      --label-4: "Mean Current (A)";
+      --label-5: "Final EoL Current (A)";
+    }
+    caption { text-align: left; padding: 0.65rem 0.8rem; font-weight: 700; background: #f8fafc; border-block-end: 1px solid var(--line); }
+    thead { position: sticky; inset-block-start: 0; z-index: 1; background: var(--navy); color: #fff; }
+    th, td { padding: 0.6rem 0.75rem; text-align: left; border-block-end: 1px solid #e2e8f0; }
+    tbody th { position: sticky; inset-inline-start: 0; background: #fff; font-weight: 700; }
+    @container (width < 600px) {
+      table, thead, tbody, tr, th, td { display: block; }
+      thead { display: none; }
+      tr { margin: 0.65rem; border: 1px solid var(--line); border-radius: 8px; }
+      tbody th { position: static; background: #f1f5f9; border-radius: 8px 8px 0 0; }
+      td::before { font-weight: 700; color: var(--muted); }
+      td:nth-child(2)::before { content: var(--label-2) ": "; }
+      td:nth-child(3)::before { content: var(--label-3) ": "; }
+      td:nth-child(4)::before { content: var(--label-4) ": "; }
+      td:nth-child(5)::before { content: var(--label-5) ": "; }
+    }
+    .footer-links { margin-block-start: 1.5rem; padding-block-start: 1rem; border-block-start: 1px solid var(--line); font-size: 0.83rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 0.8rem; justify-content: space-between; }
+    .footer-links a { color: #0369a1; }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <div class="topbar">
+        <div class="badge-row">
+          <span class="chip">DNV-RP-B401 · DNV-ST-0359 · CIGRE TB 880 · Submarine Power Cables</span>
+          <span class="chip">J-Tube / I-Tube Bellmouth · Cable Wire Armour Drain · Landfall HDD</span>
+        </div>
+        <nav class="nav-links" aria-label="CathPro offshore wind links">
+          <a href="https://dongdongddd2.github.io/">All CP Calculators</a>
+          <a href="https://dongdongddd2.github.io/offshore-wind-monopile-cp-calculator/">Wind Monopile Calculator</a>
+          <a href="https://www.cathprocp.com/models/a1td-1-standoff-offshore-aluminum-anode.html">Offshore Stand-Off Anodes</a>
+          <a href="https://www.cathprocp.com/aluminum-sacrificial-anodes.html">Aluminum Anodes</a>
+          <a id="waTopBtn" class="wa-top" href="https://wa.me/8615978781890?text=Hello%20CathPro%2C%20please%20quote%20offshore%20wind%20J-tube%20and%20subsea%20cable%20entry%20anodes">WhatsApp +86 159 7878 1890</a>
+        </nav>
+      </div>
+      <h1>Offshore Wind Submarine Cable J-Tube / I-Tube, Bellmouth &amp; Steel Wire Armour CP Calculator</h1>
+      <p>Sizes external stand-off &amp; bellmouth HYAL aluminum anodes for 66 kV array cables and 220–525 kV HVAC/HVDC Offshore Substation (OSS) export J-tubes: accounts for external coated J-tube shell, bellmouth/CPS bend-stiffener bare steel hardware, lower flooded J-tube entrance zone (external throwing reach ~2&times;OD), and parasitic current drained by electrically bonded submarine cable galvanized steel wire armour.</p>
+      <div class="scope-banner">
+        <strong>DNV TAS0000505 Scope, Confined Bore Physics &amp; Gross-Weight Notice:</strong> DNV Type Approval Certificate <code>TAS0000505</code> (<a href="https://approvalfinder.dnv.com/api/approval/document?id=TAS0000505" target="_blank" rel="noopener">verify on DNV Approval Finder</a>) <strong>covers HYAL Al-Zn-In sacrificial-anode alloy material only</strong>; final casting geometry, tubular/strap steel insert, and offshore installation are evaluated separately. Note: External galvanic anodes only polarize approximately 2&times;ID inside an open J-tube bellmouth; upper stagnant J-tube annulus relies on water-seal / oxygen depletion + corrosion allowance. All MTO weights state <strong>Complete Unit Assembly Gross Weight (kg)</strong> in fumigation-free plywood crates (&le; 1,500 kg gross/crate).
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="preset-box" aria-label="Offshore wind submarine cable J-tube scenarios">
+      <div class="preset-grid">
+        <button type="button" class="preset-btn" data-preset="wtg_array" aria-pressed="true">
+          <strong>1. 60-WTG Wind Farm 66 kV Array J-Tubes / CPS Entries</strong>
+          <span>120 J-Tubes (&Oslash;508 mm &times; 28 m) + Bonded Cable Armour · 27 yrs · CP-AS-114</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="oss_export" aria-pressed="false">
+          <strong>2. Offshore Substation (OSS) Jacket 275/525 kV Export J-Tubes</strong>
+          <span>16 Heavy J-Tubes (&Oslash;813 mm &times; 42 m) + Bellmouths · 30 yrs · CP-AS-291</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="landfall_hdd" aria-pressed="false">
+          <strong>3. Shore Landfall HDD Steel Casing Subsea Exit Bellmouths</strong>
+          <span>6 HDD Exit Casings (&Oslash;711 mm &times; 18 m exposed) · Shallow Surf · CP-AF-21</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="baltic_jtube" aria-pressed="false">
+          <strong>4. Baltic Sea Wind Farm J-Tubes (Brackish &rho; = 82 &Omega;&middot;cm)</strong>
+          <span>80 J-Tubes (&Oslash;559 mm &times; 26 m) · Dwight Current-Limited Verification!</span>
+        </button>
+      </div>
+    </section>
+
+    <div class="grid-main">
+      <form id="jtForm" class="card" onsubmit="return false;">
+        <h2>1. J-Tube / I-Tube &amp; Bonded Cable Armour Inputs</h2>
+        <fieldset>
+          <legend>J-Tube Geometry, Armour Drain &amp; Seawater</legend>
+          <div class="field-grid">
+            <div class="field" style="grid-column: 1 / -1">
+              <label for="jtSku">External J-Tube / Bellmouth Anode Model</label>
+              <select id="jtSku">
+                <option value="CP-AS-114" selected>CP-AS-114 — Array J-Tube Stand-Off HYAL (121.0 kg gross · 228.0 kAh)</option>
+                <option value="CP-AS-291">CP-AS-291 — Heavy OSS Jacket J-Tube Stand-Off HYAL (318.0 kg gross · 599.0 kAh)</option>
+                <option value="CP-AF-21">CP-AF-21 — Flush Landfall / Shallow Bellmouth HYAL (23.07 kg gross · 41.2 kAh)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="jtCount">Total J-Tubes / Cable Entries</label>
+              <input id="jtCount" type="number" min="1" max="1000" step="1" value="120">
+            </div>
+            <div class="field">
+              <label for="jtOd">J-Tube Outer Diameter OD (mm)</label>
+              <input id="jtOd" type="number" min="200" max="1600" step="10" value="508">
+            </div>
+            <div class="field">
+              <label for="jtLen">Submerged J-Tube Length (m)</label>
+              <input id="jtLen" type="number" min="3" max="120" step="1" value="28">
+            </div>
+            <div class="field">
+              <label for="jtBell">Bare Bellmouth &amp; Clamp Area / Tube (m²)</label>
+              <input id="jtBell" type="number" min="0.5" max="40" step="0.5" value="4.5">
+              <small>Bellmouth cone, latch ring &amp; hang-off steel</small>
+            </div>
+            <div class="field">
+              <label for="jtArm">Cable Armour Drain / Entry (A)</label>
+              <input id="jtArm" type="number" min="0" max="15" step="0.1" value="1.2">
+              <small>DNV-ST-0359 bonded armour allowance: 0.8–2.5 A</small>
+            </div>
+            <div class="field">
+              <label for="jtFc">External Coating Mean f_cm (%)</label>
+              <input id="jtFc" type="number" min="1" max="100" step="0.5" value="15">
+            </div>
+            <div class="field">
+              <label for="jtRho">Seawater Resistivity &rho; (&Omega;&middot;cm)</label>
+              <input id="jtRho" type="number" min="18" max="400" step="0.5" value="27">
+            </div>
+            <div class="field">
+              <label for="jtLife">Design Life (Years)</label>
+              <input id="jtLife" type="number" min="5" max="45" step="1" value="27">
+            </div>
+            <div class="field" style="grid-column: 1 / -1">
+              <label for="jtPort">Delivery Port (CIF / FOB)</label>
+              <select id="jtPort">
+                <option value="CIF Esbjerg / Eemshaven / Cuxhaven / Ostend / Hull" selected>CIF North Sea Wind Marshalling Ports (Esbjerg / Eemshaven / Hull)</option>
+                <option value="CIF Gdańsk / Ustka / Rønne / Karlskrona">CIF Baltic Offshore Wind Ports (Gdańsk / Rønne)</option>
+                <option value="CIF Taichung / Kaohsiung / Mokpo / Ulsan / Kitakyushu">CIF East Asia Offshore Wind Ports (Taichung / Mokpo / Kitakyushu)</option>
+                <option value="FOB Qingdao Port, China">FOB Qingdao Port, China</option>
+              </select>
+            </div>
+          </div>
+        </fieldset>
+      </form>
+
+      <section class="card" aria-labelledby="jtResH">
+        <h2 id="jtResH">2. J-Tube &amp; Cable Armour CP Demand &amp; Anode MTO</h2>
+        <div class="kpi-grid">
+          <div class="kpi gov">
+            <div class="kpi-lbl">Total Wind-Farm J-Tube Anodes</div>
+            <div class="kpi-val" id="jtk1V">—</div>
+            <div class="kpi-sub" id="jtk1S">—</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">Total Shipment Gross</div>
+            <div class="kpi-val" id="jtk2V">—</div>
+            <div class="kpi-sub" id="jtk2S">—</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">Total Mean Current Demand</div>
+            <div class="kpi-val" id="jtk3V">—</div>
+            <div class="kpi-sub" id="jtk3S">—</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">EoL Peak &amp; Dwight Output</div>
+            <div class="kpi-val" id="jtk4V">—</div>
+            <div class="kpi-sub" id="jtk4S">—</div>
+          </div>
+        </div>
+
+        <div class="audit-note" id="jtAudit"></div>
+
+        <div class="cta-panel">
+          <h3>3. Request Direct Foundry Offshore Wind J-Tube MTO Quote (1-Click WhatsApp)</h3>
+          <p id="jtCtaTxt"></p>
+          <div class="btn-row">
+            <a id="jtWaBtn" class="btn btn-wa" href="https://wa.me/8615978781890?text=Hello" target="_blank" rel="noopener">WhatsApp Foundry Quote (+86 159 7878 1890)</a>
+            <a id="jtSpecBtn" class="btn btn-dark" href="https://www.cathprocp.com/aluminum-sacrificial-anodes.html" target="_blank" rel="noopener">View Official Datasheet</a>
+            <button type="button" id="jtCsvBtn" class="btn btn-outline">Export J-Tube MTO (.CSV)</button>
+            <a id="jtMailBtn" class="btn btn-outline" href="mailto:sales@cathprocp.com">Email Engineering</a>
+          </div>
+        </div>
+
+        <div tabindex="0" role="region" aria-labelledby="jtCap" class="table-wrapper">
+          <table>
+            <caption id="jtCap">4. Submarine Cable J-Tube &amp; Armour Subsystem Current Breakdown (All Anodes Mounted Externally Near Bellmouth &amp; Clamp Supports)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Subsystem</th>
+                <th scope="col">Electrochemical Basis</th>
+                <th scope="col">Effective Area</th>
+                <th scope="col">Mean Current</th>
+                <th scope="col">Final EoL Current</th>
+              </tr>
+            </thead>
+            <tbody id="jtBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <footer class="footer-links">
+      <div>CathPro (Jiaozuo Huayu Magnesium Co., Ltd.) · Direct Foundry for Offshore Wind &amp; Subsea HYAL Aluminum Anodes</div>
+      <div>
+        <a href="https://www.cathprocp.com/models/a1td-1-standoff-offshore-aluminum-anode.html">Offshore Stand-Off Anodes</a> ·
+        <a href="https://www.cathprocp.com/aluminum-sacrificial-anodes.html">Aluminum Anodes</a> ·
+        <a href="https://dongdongddd2.github.io/offshore-wind-monopile-cp-calculator/">Wind Monopile Calculator</a> ·
+        <a href="https://dongdongddd2.github.io/floating-offshore-wind-mooring-cp-calculator/">Floating Wind Mooring Calculator</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    const MODELS = [{"sku": "CP-AS-291", "name": "Heavy Offshore Wind OSS / Monopile Bellmouth Stand-Off HYAL Aluminum Anode (DNV-RP-B401)", "role": "Manufacturer (Direct Foundry)", "dims": "2500 × (225+265) × 235 mm", "gross_kg": 318.0, "kah": 599.0, "L_m": 2.5, "r_m": 0.14, "uf": 0.9, "url": "https://www.cathprocp.com/models/a1td-1-standoff-offshore-aluminum-anode.html"}, {"sku": "CP-AS-114", "name": "Array-Cable J-Tube / I-Tube External Clamp/Weld Stand-Off HYAL Aluminum Anode (DNV-RP-B401)", "role": "Manufacturer (Direct Foundry)", "dims": "1500 × (148+178) × 170 mm", "gross_kg": 121.0, "kah": 228.0, "L_m": 1.5, "r_m": 0.104, "uf": 0.85, "url": "https://www.cathprocp.com/aluminum-sacrificial-anodes.html"}, {"sku": "CP-AF-21", "name": "Flush-Mount Bellmouth & Landfall HDD Casing Exit HYAL Aluminum Anode (EN 12496 / DNV-RP-B401)", "role": "Manufacturer (Direct Foundry)", "dims": "1000 × 120 × 65 mm", "gross_kg": 23.07, "kah": 41.2, "L_m": 1.0, "r_m": 0.056, "uf": 0.85, "url": "https://www.cathprocp.com/aluminum-sacrificial-anodes.html"}];
+    const PRESETS = {
+      wtg_array:    { sku: "CP-AS-114", count: 120, od: 508, len: 28, bell: 4.5, arm: 1.2, fc: 15, rho: 27, life: 27 },
+      oss_export:   { sku: "CP-AS-291", count: 16,  od: 813, len: 42, bell: 9.0, arm: 2.5, fc: 15, rho: 27, life: 30 },
+      landfall_hdd: { sku: "CP-AF-21",  count: 6,   od: 711, len: 18, bell: 6.0, arm: 1.5, fc: 22, rho: 29, life: 25 },
+      baltic_jtube: { sku: "CP-AS-114", count: 80,  od: 559, len: 26, bell: 5.0, arm: 1.2, fc: 16, rho: 82, life: 27 }
+    };
+    let lastJt = null;
+
+    function recalcJt() {
+      const sku = document.getElementById("jtSku").value;
+      const nTubes = Math.max(1, Math.round(Number(document.getElementById("jtCount").value) || 120));
+      const odM = Math.max(0.2, (Number(document.getElementById("jtOd").value) || 508) / 1000);
+      const lenM = Math.max(2, Number(document.getElementById("jtLen").value) || 28);
+      const bellM2 = Math.max(0.5, Number(document.getElementById("jtBell").value) || 4.5);
+      const armA = Math.max(0, Number(document.getElementById("jtArm").value) || 1.2);
+      const fc = Math.min(1, Math.max(0.01, (Number(document.getElementById("jtFc").value) || 15) / 100));
+      const rho = Math.max(18, Number(document.getElementById("jtRho").value) || 27);
+      const yr = Math.max(1, Number(document.getElementById("jtLife").value) || 27);
+      const port = document.getElementById("jtPort").value;
+
+      const m = MODELS.find(x => x.sku === sku) || MODELS[0];
+      const extArea = nTubes * Math.PI * odM * lenM;
+      const bellTotArea = nTubes * bellM2;
+      // Lower internal bore polarized throw (~2.5 * OD length inside open bellmouth, uncoated bare/scraped steel)
+      const boreThrowArea = nTubes * Math.PI * (odM * 0.92) * (2.5 * odM);
+
+      const iExtMean = (extArea * fc * 95) / 1000;
+      const iExtFinal = (extArea * Math.min(1, fc * 1.5) * 125) / 1000;
+
+      const iBellMean = (bellTotArea * 1.0 * 110) / 1000;
+      const iBellFinal = (bellTotArea * 1.0 * 135) / 1000;
+
+      const iBoreMean = (boreThrowArea * 1.0 * 65) / 1000;
+      const iBoreFinal = (boreThrowArea * 1.0 * 80) / 1000;
+
+      const iArmMean = nTubes * armA;
+      const iArmFinal = nTubes * armA * 1.15;
+
+      const iMeanTot = iExtMean + iBellMean + iBoreMean + iArmMean;
+      const iFinalTot = iExtFinal + iBellFinal + iBoreFinal + iArmFinal;
+      const qKah = iMeanTot * yr * 8.766;
+
+      const rhoM = rho / 100;
+      const rDwEol = (rhoM / (2 * Math.PI * (m.L_m * 0.91))) * (Math.log((4 * m.L_m * 0.91) / (m.r_m * 0.58)) - 1);
+      const iUnitEol = 0.25 / Math.max(0.015, rDwEol);
+
+      const nMass = Math.ceil(qKah / (m.kah * m.uf));
+      const nDw = Math.ceil(iFinalTot / iUnitEol);
+      const nPerTube = Math.max(1, Math.ceil(Math.max(nMass, nDw) / nTubes));
+      const nGov = nPerTube * nTubes;
+      const totGross = nGov * m.gross_kg;
+      const crates = Math.max(1, Math.ceil(totGross / 1500));
+      const armPct = ((iArmMean / iMeanTot) * 100).toFixed(1);
+
+      document.getElementById("jtk1V").textContent = `${nGov.toLocaleString("en-US")} pcs`;
+      document.getElementById("jtk1S").textContent = `${nPerTube} pcs / J-tube (${nTubes} entries)`;
+      document.getElementById("jtk2V").textContent = `${totGross.toLocaleString("en-US", {maximumFractionDigits: 1})} kg`;
+      document.getElementById("jtk2S").textContent = `Unit: ${m.gross_kg} kg gross · ${crates} crates (<=1,500 kg)`;
+      document.getElementById("jtk3V").textContent = `${iMeanTot.toFixed(1)} A`;
+      document.getElementById("jtk3S").textContent = `Cable armour drain: ${iArmMean.toFixed(1)} A (${armPct}%)`;
+      document.getElementById("jtk4V").textContent = `${iFinalTot.toFixed(1)} A`;
+      document.getElementById("jtk4S").textContent = `EoL Dwight: ${iUnitEol.toFixed(2)} A/anode (${nDw > nMass ? "Dwight governs" : "Faraday governs"})`;
+
+      document.getElementById("jtAudit").innerHTML =
+        `<strong>DNV-ST-0359 / DNV-RP-B401 Verification:</strong> Bonded submarine cable galvanized wire armour consumes <strong>${iArmMean.toFixed(1)} A (${armPct}% of mean J-tube charge)</strong>. Mount at least 1 external <strong>${m.sku}</strong> anode within <strong>1.5 m of each bellmouth / CPS latch ring</strong> to prevent localized galvanic depletion at the bare steel cable entry hardware.`;
+
+      const subs = [
+        ["EXT-SHELL", `Coated External J-Tube Shaft (${nTubes} × OD ${Math.round(odM*1000)} mm × ${lenM} m)`, `${extArea.toFixed(1)} m²`, iExtMean, iExtFinal],
+        ["BELLMOUTH", `Bare Bellmouth Cone, CPS Latch Ring & Clamps (${bellM2} m²/entry)`, `${bellTotArea.toFixed(1)} m²`, iBellMean, iBellFinal],
+        ["BORE-ENTRY", `Lower Flooded J-Tube Bore Entry Throw (~2.5×OD internal reach)`, `${boreThrowArea.toFixed(1)} m²`, iBoreMean, iBoreFinal],
+        ["CABLE-ARMOUR", `Bonded Submarine Cable Galvanized Wire Armour Drain (${armA} A/cable)`, `${nTubes} cables`, iArmMean, iArmFinal]
+      ];
+      document.getElementById("jtBody").innerHTML = subs.map(s => `
+        <tr>
+          <th scope="row">${s[0]}</th>
+          <td>${s[1]}</td>
+          <td>${s[2]}</td>
+          <td><strong>${s[3].toFixed(2)} A</strong></td>
+          <td>${s[4].toFixed(2)} A</td>
+        </tr>
+      `).join("");
+
+      const msg = `Hello CathPro, please quote Offshore Wind Submarine Cable J-Tube / Bellmouth CP MTO (${nTubes} J-tubes x OD ${Math.round(odM*1000)} mm x ${lenM} m, armour drain ${armA} A/entry, rho=${rho} Ohm-cm, ${yr} yrs): ${m.sku} (${m.name}) x ${nGov} pcs (${nPerTube} pcs/J-tube; Total shipment gross weight: ${totGross.toFixed(1)} kg in ${crates} fumigation-free plywood crates <=1,500 kg). Delivery: ${port}.`;
+      document.getElementById("jtCtaTxt").textContent = msg;
+      const wa = `https://wa.me/8615978781890?text=${encodeURIComponent(msg)}`;
+      document.getElementById("jtWaBtn").href = wa;
+      document.getElementById("waTopBtn").href = wa;
+      document.getElementById("jtSpecBtn").href = m.url;
+      document.getElementById("jtMailBtn").href = `mailto:sales@cathprocp.com?subject=${encodeURIComponent('Offshore Wind Submarine Cable J-Tube Anode MTO - ' + m.sku)}&body=${encodeURIComponent(msg)}`;
+
+      lastJt = { m, nTubes, nPerTube, nGov, totGross, crates, subs, port };
+    }
+
+    document.querySelectorAll(".preset-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".preset-btn").forEach(b => b.setAttribute("aria-pressed", "false"));
+        btn.setAttribute("aria-pressed", "true");
+        const p = PRESETS[btn.dataset.preset];
+        if (!p) return;
+        document.getElementById("jtSku").value = p.sku;
+        document.getElementById("jtCount").value = p.count;
+        document.getElementById("jtOd").value = p.od;
+        document.getElementById("jtLen").value = p.len;
+        document.getElementById("jtBell").value = p.bell;
+        document.getElementById("jtArm").value = p.arm;
+        document.getElementById("jtFc").value = p.fc;
+        document.getElementById("jtRho").value = p.rho;
+        document.getElementById("jtLife").value = p.life;
+        recalcJt();
+      });
+    });
+
+    document.getElementById("jtForm").addEventListener("input", recalcJt);
+    document.getElementById("jtForm").addEventListener("change", recalcJt);
+    document.getElementById("jtCsvBtn").addEventListener("click", () => {
+      if (!lastJt) return;
+      const lines = [
+        "Subsystem_or_SKU,Description,Area_or_Qty,Mean_Current_A_or_Unit_Gross_kg,Final_Current_A_or_Total_Gross_kg",
+        ...lastJt.subs.map(s => `${s[0]},"${s[1]}","${s[2]}",${s[3].toFixed(2)},${s[4].toFixed(2)}`),
+        `${lastJt.m.sku},"${lastJt.m.name} (${lastJt.nPerTube} pcs/J-tube)","${lastJt.nGov} pcs",${lastJt.m.gross_kg},${lastJt.totGross.toFixed(1)}`
+      ];
+      const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `CathPro_Subsea_Cable_JTube_CP_MTO_${lastJt.m.sku}.csv`;
+      a.click();
+    });
+
+    recalcJt();
+  </script>
+</body>
+</html>
